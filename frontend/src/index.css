@@ -1,81 +1,85 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-html,
-body,
-#root {
-  height: 100%;
-}
 
-body {
-  margin: 0;
-}
-
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-/*
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}*/
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    --brand-green: 88, 186, 71;
+    /* #58ba47 */
+    --brand-green-hover: 72, 154, 58;
   }
-  a:hover {
-    color: #747bff;
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    @apply bg-white text-slate-900;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
-  button {
-    background-color: #f9f9f9;
+
+  /* Reset default link colors */
+  a {
+    @apply text-inherit no-underline transition-colors;
   }
+
+  /* Standardize Heading line heights */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply tracking-tight leading-tight;
+  }
+
+  /* 🟢 GLOBAL INPUT STYLING (High Visibility Fix) */
+  input,
+  select,
+  textarea {
+    @apply bg-white border border-slate-500 rounded-lg px-4 py-2.5 outline-none transition-all text-slate-900 placeholder:text-gray-500 font-medium;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply border-[#58ba47] ring-4 ring-[#58ba47]/10;
+  }
+}
+
+@layer components {
+
+  /* Custom Scrollbar for sidebars and modals */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20;
+  }
+
+  /* Premium Card Style (Glassmorphism Lite) */
+  .premium-card {
+    @apply bg-white border border-gray-100 shadow-sm rounded-2xl hover:shadow-md transition-all duration-300;
+  }
+}
+
+/* Animations Utility */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
 }

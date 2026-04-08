@@ -1,68 +1,29 @@
 import React from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Outlet } from "react-router-dom";
+import Sidebar from "./Sidebar";
 
-import { LayoutDashboard, Package, Settings, LogOut, Monitor, ShoppingCart } from "lucide-react";
-
-export default function Layout({ children }) {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("role");
-    navigate("/");
-  };
-
-  const isActive = (path) => location.pathname === path;
-
-  const navItems = [
-    { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-    { name: "Asset Register", path: "/assets", icon: Package },
-    { name: "Procurement", path: "/procurement", icon: ShoppingCart }, // <--- ADDED BACK
-    { name: "Settings", path: "/settings", icon: Settings },
-  ];
-
+export default function Layout() {
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      <aside className="w-64 bg-gray-900 text-white flex flex-col shadow-xl">
-        <div className="h-20 flex items-center justify-center border-b border-gray-800 gap-2">
-          <Monitor className="text-[#58ba47] w-6 h-6" />
-          <h1 className="text-xl font-bold tracking-wider">
-            <span className="text-[#58ba47]">IT</span> DEPT
-          </h1>
+    <div className="flex min-h-screen bg-white">
+      {/* 🚀 FIXED SIDEBAR COMPONENT */}
+      <Sidebar />
+
+      {/* 🍏 MAIN CONTENT AREA */}
+      <main className="flex-1 ml-64 min-h-screen overflow-x-hidden">
+        {/* TOP SPACING / DECORATION (Optional) */}
+        <div className="h-4 bg-[#58ba47]/5 border-b border-[#58ba47]/10 w-full mb-4"></div>
+
+        <div className="p-8 pt-4">
+          <Outlet />
         </div>
 
-        <nav className="flex-1 py-6 space-y-2 px-3">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`flex items-center gap-4 px-4 py-3 rounded-lg transition-all duration-200 group ${
-                  isActive(item.path)
-                    ? "bg-[#58ba47] text-white shadow-lg shadow-green-900/20"
-                    : "text-gray-400 hover:bg-gray-800 hover:text-white"
-                }`}
-              >
-                <Icon className={`w-5 h-5 transition-opacity ${isActive(item.path) ? "opacity-100" : "opacity-70 group-hover:opacity-100"}`} />
-                <span className="font-medium">{item.name}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="p-4 border-t border-gray-800">
-          <button onClick={handleLogout} className="flex items-center gap-3 text-gray-400 hover:text-red-400 transition-colors w-full px-4 py-3">
-            <LogOut className="w-5 h-5" />
-            <span className="font-bold text-sm">Logout</span>
-          </button>
-        </div>
-      </aside>
-
-      <main className="flex-1 p-8 overflow-y-auto">
-        {children}
+        {/* FOOTER SPACING */}
+        <div className="h-10"></div>
       </main>
+
+      {/* 🟢 DECO BACKGROUND GRADIENT (Subtle) */}
+      <div className="fixed top-0 right-0 w-[50vw] h-[50vh] bg-[#58ba47]/5 blur-[120px] -z-10 pointer-events-none rounded-full translate-x-1/2 -translate-y-1/2"></div>
+      <div className="fixed bottom-0 left-64 w-[30vw] h-[30vh] bg-blue-500/5 blur-[100px] -z-10 pointer-events-none rounded-full -translate-x-1/3 translate-y-1/3"></div>
     </div>
   );
 }
